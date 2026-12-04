@@ -550,32 +550,31 @@ section {
   overflow: hidden;
   font-size: clamp(5rem, 22vw, 21rem);
   font-weight: 900;
-  color: var(--watermark);
+  color: var(--accent);
+  opacity: 0.16;
   white-space: nowrap;
   -webkit-user-select: none;
   user-select: none;
   pointer-events: none;
 }
 
-/* Each letter crosses the screen on its own; the stagger between delays
-   sets the spacing between letters. Delays are reversed (6 - i) so the
-   last letter enters first and the name reads left-to-right in motion. */
+/* Each letter crosses the screen on its own, in right-to-left order. */
 .hero__watermark span {
   --stagger: 2.4s;
   position: absolute;
   left: 0;
   top: 0;
-  transform: translateX(-130%);
+  transform: translateX(100vw);
   animation: watermark-letter 18s linear infinite;
-  animation-delay: calc((6 - var(--i)) * var(--stagger));
+  animation-delay: calc(var(--i) * var(--stagger));
 }
 
 @keyframes watermark-letter {
   from {
-    transform: translateX(-130%);
+    transform: translateX(100vw);
   }
   to {
-    transform: translateX(100vw);
+    transform: translateX(-130%);
   }
 }
 
@@ -621,8 +620,7 @@ section {
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
-  opacity: 0;
-  transition: none;
+  opacity: 1;
   -webkit-mask-image: radial-gradient(
     ellipse 82% 96% at 55% 52%,
     #000 62%,
@@ -635,10 +633,6 @@ section {
     rgba(0, 0, 0, 0.96) 76%,
     transparent 100%
   );
-}
-
-.hero__photo-image.is-visible {
-  opacity: 1;
 }
 
 .hero__tagline {
