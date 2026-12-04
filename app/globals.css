@@ -525,7 +525,9 @@ section {
 /* ============================================================
    Hero
    ============================================================ */
+/* Tune the portrait width here. */
 .hero {
+  --hero-portrait-width: min(1120px, 90vw, 120vh);
   min-height: 100vh;
   display: flex;
   align-items: flex-end;
@@ -538,6 +540,7 @@ section {
 
 .hero__watermark {
   position: absolute;
+  z-index: 0;
   top: 50%;
   left: 0;
   right: 0;
@@ -590,6 +593,7 @@ section {
 
 .hero__content {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 1240px;
   min-height: 100vh;
@@ -600,50 +604,61 @@ section {
 }
 
 .hero__photo {
-  --look: 0;
-  --look-offset: 0px;
-  --look-scale: 1;
   position: relative;
-  width: min(620px, 92vw);
+  z-index: 1;
+  width: var(--hero-portrait-width);
+  max-height: 94vh;
   aspect-ratio: 3 / 2;
   flex: 0 0 auto;
-  filter: drop-shadow(0 -10px 60px rgba(94, 168, 255, 0.18));
+  isolation: isolate;
 }
 
-.hero__photo img {
+.hero__photo-image {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  border-radius: var(--radius) var(--radius) 0 0;
-  mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
-  transform: translateY(var(--look-offset)) scale(var(--look-scale));
-  transition: opacity 120ms ease-out, transform 120ms ease-out;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  transition: none;
+  -webkit-mask-image: radial-gradient(
+    ellipse 82% 96% at 55% 52%,
+    #000 62%,
+    rgba(0, 0, 0, 0.96) 76%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 82% 96% at 55% 52%,
+    #000 62%,
+    rgba(0, 0, 0, 0.96) 76%,
+    transparent 100%
+  );
 }
 
-.hero__photo img:first-child {
-  opacity: calc(1 - var(--look));
-}
-
-.hero__photo img:last-child {
-  opacity: var(--look);
+.hero__photo-image.is-visible {
+  opacity: 1;
 }
 
 .hero__tagline {
   position: absolute;
-  left: clamp(1rem, 6vw, 6rem);
-  top: 16%;
+  left: clamp(1.25rem, 5vw, 5rem);
+  top: clamp(7rem, 14vh, 10rem);
+  max-width: min(34vw, 460px);
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
-  z-index: 2;
+  gap: 0.75rem;
+  z-index: 3;
+}
+
+.hero__tagline > div {
+  min-width: 0;
 }
 
 .hero__tagline-line {
   margin-top: 0.9rem;
-  width: clamp(48px, 9vw, 150px);
+  width: clamp(38px, 5vw, 90px);
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--accent));
   position: relative;
@@ -684,19 +699,21 @@ section {
   position: absolute;
   right: clamp(1rem, 4vw, 4rem);
   bottom: 1.5rem;
+  z-index: 3;
   font-size: clamp(1.3rem, 2.6vw, 2.1rem);
   font-weight: 600;
   letter-spacing: 0.35em;
   color: var(--text);
   opacity: 0.85;
-  z-index: 2;
 }
 
 @media (max-width: 640px) {
   .hero__tagline {
     top: calc(var(--nav-height) + 1rem);
-    bottom: auto;
-    left: 1.25rem;
+    right: 1rem;
+    left: 1rem;
+    max-width: none;
+    gap: 0.75rem;
     background: var(--glass-bg);
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -704,23 +721,12 @@ section {
     border-radius: 10px;
   }
 
+  .hero__tagline-line {
+    width: clamp(28px, 8vw, 48px);
+  }
+
   .hero__name-badge {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__photo img {
-    transition: none;
-    transform: none;
-  }
-
-  .hero__photo img:first-child {
-    opacity: 1;
-  }
-
-  .hero__photo img:last-child {
-    opacity: 0;
   }
 }
 

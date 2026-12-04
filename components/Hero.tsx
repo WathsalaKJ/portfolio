@@ -1,48 +1,52 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export default function Hero() {
-  const photoRef = useRef<HTMLDivElement>(null);
+  const lookingDownRef = useRef(false);
+  const displayedDownRef = useRef(false);
+  const [displayedDown, setDisplayedDown] = useState(false);
+
+  useLayoutEffect(() => {
+    const initialLookingDown = window.scrollY > 80;
+    lookingDownRef.current = initialLookingDown;
+    displayedDownRef.current = initialLookingDown;
+    setDisplayedDown(initialLookingDown);
+  }, []);
 
   useEffect(() => {
-    const photo = photoRef.current;
-    if (!photo) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animationFrame: number | null = null;
 
-    const updateProgress = () => {
+    const updateLookingDown = () => {
       animationFrame = null;
+      const scrollY = window.scrollY;
+      const nextLookingDown = lookingDownRef.current
+        ? scrollY >= 20
+        : scrollY > 80;
 
-      const progress = reducedMotion.matches
-        ? 0
-        : Math.min(
-            Math.max(window.scrollY / (window.innerHeight * 0.5), 0),
-            1,
-          );
+      if (nextLookingDown === lookingDownRef.current) return;
 
-      photo.style.setProperty("--look", String(progress));
-      photo.style.setProperty("--look-offset", `${-12 * progress}px`);
-      photo.style.setProperty("--look-scale", String(1 + 0.03 * progress));
+      lookingDownRef.current = nextLookingDown;
+      if (displayedDownRef.current !== nextLookingDown) {
+        displayedDownRef.current = nextLookingDown;
+        setDisplayedDown(nextLookingDown);
+      }
     };
 
     const scheduleUpdate = () => {
       if (animationFrame === null) {
-        animationFrame = window.requestAnimationFrame(updateProgress);
+        animationFrame = window.requestAnimationFrame(updateLookingDown);
       }
     };
 
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
-    reducedMotion.addEventListener("change", scheduleUpdate);
-    updateProgress();
+    scheduleUpdate();
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
-      reducedMotion.removeEventListener("change", scheduleUpdate);
       if (animationFrame !== null) {
         window.cancelAnimationFrame(animationFrame);
       }
@@ -71,20 +75,26 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero__photo" ref={photoRef}>
+        <div className="hero__photo">
           <Image
+            className={`hero__photo-image${displayedDown ? "" : " is-visible"}`}
             src="/profile-front.png"
-            alt="Sanduni Wathsala"
+            alt="Sanduni Wathsala looking at the camera"
+            aria-hidden={displayedDown}
             width={1536}
             height={1024}
+            sizes="(max-width: 640px) 96vw, 1000px"
             priority
           />
           <Image
+            className={`hero__photo-image${displayedDown ? " is-visible" : ""}`}
             src="/profile-down.png"
-            alt=""
-            aria-hidden="true"
+            alt="Sanduni Wathsala looking down"
+            aria-hidden={!displayedDown}
             width={1536}
             height={1024}
+            sizes="(max-width: 640px) 96vw, 1000px"
+            priority
           />
         </div>
       </div>

@@ -67,7 +67,7 @@ export default function StarfieldBackground() {
       for (let i = 0; i < positions.length; i += 3) {
         positions[i] = (Math.random() - 0.5) * 70;
         positions[i + 1] = (Math.random() - 0.5) * 50;
-        positions[i + 2] = (Math.random() - 0.5) * 45;
+        positions[i + 2] = -5 - Math.random() * 40;
       }
       geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
