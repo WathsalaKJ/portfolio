@@ -56,6 +56,9 @@ export default function Publications() {
               <span>{post.date}</span>
               <span>{post.readTime}</span>
             </div>
+            <span className="publications__read-link">
+              Full read <span aria-hidden="true">→</span>
+            </span>
           </a>
         ))}
       </div>

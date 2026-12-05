@@ -1406,6 +1406,21 @@ section {
   margin-right: 0.75rem;
 }
 
+.publications__read-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: var(--accent-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: gap 0.2s ease;
+}
+
+.publications__card:hover .publications__read-link {
+  gap: 0.65rem;
+}
+
 /* ============================================================
    Certificates
    ============================================================ */
