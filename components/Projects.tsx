@@ -5,6 +5,7 @@ type Project = {
   thumbClass: string;
   technologies: string[];
   link: string;
+  linkText?: string;
 };
 
 const PROJECTS: Project[] = [
@@ -18,7 +19,44 @@ const PROJECTS: Project[] = [
     link: "https://github.com/madhusiva19/pms/tree/dev-final",
   },
   {
-    title: "EcoSync — Home Solar Panel Output Forecaster",
+    title: "The Invite - Digital Wedding and Birthday Invitations",
+    description:
+      "A digital invitation platform for Sri Lankan weddings and birthdays, with 15 animated templates in English and Sinhala, a customer editor, guest links with WhatsApp sharing, live RSVP tracking, and an admin dashboard.",
+    emoji: "💌",
+    thumbClass: "thumb-h",
+    technologies: [
+      "React 19",
+      "Vite",
+      "Tailwind CSS v4",
+      "Supabase",
+      "Cloudflare",
+      "SheetJS",
+      "Web Audio API",
+    ],
+    link: "https://theinvite.lk/",
+    linkText: "theinvite.lk",
+  },
+  {
+    title: "SwiftDrop: Parcel Delivery and Courier Management Platform",
+    description:
+      "A parcel delivery platform with dedicated workspaces for customers, merchants, couriers, dispatchers, and administrators. Parcel updates reach email, signed webhooks, live tracking, and merchant order sync without slowing courier workflows.",
+    emoji: "📦",
+    thumbClass: "thumb-g",
+    technologies: [
+      "Go",
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "RabbitMQ",
+      "WebSockets",
+      "Docker Compose",
+      "Nginx",
+      "Playwright",
+    ],
+    link: "https://github.com/Vineth-R/swiftdrop",
+  },
+  {
+    title: "EcoSync - Home Solar Panel Output Forecaster",
     description:
       "A solar-output forecasting platform with a live weather-data pipeline and a Random Forest model trained on real generation data, cutting prediction error from 38.8% to 14.4% MAPE.",
     emoji: "☀️",
@@ -27,7 +65,7 @@ const PROJECTS: Project[] = [
     link: "https://github.com/PraneepaTharushini/EcoSync/tree/Development",
   },
   {
-    title: "Snapense — AI-Powered Expense Tracker",
+    title: "Snapense - AI-Powered Expense Tracker",
     description:
       "A full-stack mobile expense tracker with a vision-LLM pipeline that auto-extracts and categorizes receipts, plus scikit-learn anomaly detection for unusual spending.",
     emoji: "💸",
@@ -36,7 +74,7 @@ const PROJECTS: Project[] = [
     link: "https://github.com/WathsalaKJ/snapense",
   },
   {
-    title: "PureGuard — IoT-Based Museum Artifact Protection System",
+    title: "PureGuard - IoT-Based Museum Artifact Protection System",
     description:
       "An IoT and embedded-systems project pairing NodeMCU/Arduino hardware with a real-time Firebase cloud app for environmental monitoring and artifact security.",
     emoji: "🛡️",
@@ -45,7 +83,7 @@ const PROJECTS: Project[] = [
     link: "https://pureguard-9c71a.web.app/",
   },
   {
-    title: "SoulBalance — Wellness Blog Platform",
+    title: "SoulBalance - Wellness Blog Platform",
     description:
       "A full-stack wellness blog platform with authentication, blog CRUD via REST API, a rich-text editor with image upload, and a dual guest/authenticated rating system.",
     emoji: "🧘",
@@ -84,7 +122,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </a>
       <div className="projects__card-content">
         <div className="projects__card-heading">
-          <h3>{project.title}</h3>
+          <div className="projects__card-title">
+            <h3>{project.title}</h3>
+            {project.linkText && (
+              <a
+                className="projects__website-link"
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {project.linkText}
+              </a>
+            )}
+          </div>
           <a
             className="projects__external"
             href={project.link}
