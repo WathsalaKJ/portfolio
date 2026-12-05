@@ -1173,11 +1173,15 @@ section {
   filter: blur(35px);
 }
 
-.thumb-a { background: linear-gradient(135deg, #10274c, #2865a2); }
+.thumb-a {
+  background: #2865a2 url("/pms-login.png") center / cover no-repeat;
+}
 .thumb-b { background: linear-gradient(135deg, #132a4d, #3585b0); }
 .thumb-c { background: linear-gradient(135deg, #10264b, #31568e); }
 .thumb-d { background: linear-gradient(135deg, #112a49, #34708a); }
-.thumb-e { background: linear-gradient(135deg, #172543, #45649a); }
+.thumb-e {
+  background: #45649a url("/soulbalance-home.png") center / cover no-repeat;
+}
 .thumb-f { background: linear-gradient(135deg, #10234a, #4173b8); }
 .thumb-g {
   background: #101113 url("/swiftdrop-login.png") center / cover no-repeat;
@@ -1192,8 +1196,17 @@ section {
 }
 
 .thumb-g::before,
-.thumb-h::before {
+.thumb-h::before,
+.thumb-a::before,
+.thumb-e::before {
   background-image: none;
+}
+
+.thumb-a .projects__thumb-icon,
+.thumb-a .projects__thumb-glow,
+.thumb-e .projects__thumb-icon,
+.thumb-e .projects__thumb-glow {
+  display: none;
 }
 
 .thumb-h .projects__thumb-icon,
@@ -1459,16 +1472,11 @@ section {
   margin: -1.5rem -1.6rem 1.4rem;
   overflow: hidden;
   border-bottom: 1px solid var(--border-soft);
-  background: linear-gradient(135deg, rgba(94, 168, 255, 0.1), rgba(94, 168, 255, 0.025));
+  background: #f8f8f5;
 }
 
 .certificates__image img {
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.certificates__card:hover .certificates__image img {
-  transform: scale(1.035);
+  object-fit: contain;
 }
 
 .certificates__image-placeholder {
