@@ -100,16 +100,6 @@ export default function Certificates() {
                 )}
               </div>
             )}
-            <div className="certificates__top">
-              <span className="certificates__mark" aria-hidden="true">
-                {certificate.status === "Earned" ? "✓" : "↗"}
-              </span>
-              <span
-                className={`certificates__status${certificate.status === "In progress" ? " is-in-progress" : ""}`}
-              >
-                {certificate.status}
-              </span>
-            </div>
             <h3>{certificate.title}</h3>
             <p>{certificate.issuer}</p>
             {certificate.issued && (
