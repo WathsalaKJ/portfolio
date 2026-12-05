@@ -1838,6 +1838,13 @@ section {
   color: #ff8b8b;
 }
 
+.footer__form-note--error a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .footer__socials {
   margin-top: 2rem;
   display: flex;

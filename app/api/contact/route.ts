@@ -98,8 +98,18 @@ export async function POST(request: Request) {
 
   if (!response.ok) {
     console.error(`Resend rejected a contact email (status ${response.status}).`);
+    const error =
+      response.status === 401
+        ? "Email delivery is misconfigured: the Resend API key is invalid. Please use the direct email link."
+        : response.status === 403
+          ? "Resend rejected the sender. Verify the sender domain and CONTACT_FROM_EMAIL setting."
+          : response.status === 422
+            ? "Resend rejected the email settings. Check CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL."
+            : response.status === 429
+              ? "The email service is temporarily rate-limited. Please try again later."
+              : "Your message could not be sent. Please try again later.";
     return NextResponse.json(
-      { error: "Your message could not be sent. Please try again later." },
+      { error },
       { status: 502 },
     );
   }

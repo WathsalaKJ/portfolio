@@ -44,6 +44,12 @@ server-side; do not add it to a `NEXT_PUBLIC_` variable. The sender address
 must use a domain verified with Resend. The form reports an error if the service
 is not configured or cannot accept a message.
 
+For production deployments, add the same variables to the hosting provider's
+server-side environment settings and redeploy. With Vercel, add them under
+Project Settings → Environment Variables, select the Production environment,
+and redeploy after saving. `CONTACT_FROM_EMAIL` must use a verified Resend
+domain.
+
 ## Project structure
 
 ```text

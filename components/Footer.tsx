@@ -6,7 +6,10 @@ import type { FormEvent } from "react";
 type SubmissionStatus = {
   type: "success" | "error";
   message: string;
+  fallbackHref?: string;
 };
+
+const CONTACT_EMAIL = "sandunikekulawala@gmail.com";
 
 export default function Footer() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -18,6 +21,9 @@ export default function Footer() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "");
+    const email = String(formData.get("email") ?? "");
+    const message = String(formData.get("message") ?? "");
 
     setIsSubmitting(true);
     setSubmissionStatus(null);
@@ -26,11 +32,7 @@ export default function Footer() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-        }),
+        body: JSON.stringify({ name, email, message }),
       });
 
       const result: { error?: string; message?: string } =
@@ -46,12 +48,18 @@ export default function Footer() {
         message: result.message ?? "Your message has been sent.",
       });
     } catch (error) {
+      const mailtoParams = new URLSearchParams({
+        subject: `Portfolio contact from ${name}`,
+        body: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      });
+
       setSubmissionStatus({
         type: "error",
         message:
           error instanceof Error
             ? error.message
             : "Your message could not be sent. Please try again.",
+        fallbackHref: `mailto:${CONTACT_EMAIL}?${mailtoParams.toString()}`,
       });
     } finally {
       setIsSubmitting(false);
@@ -134,6 +142,14 @@ export default function Footer() {
             aria-live="polite"
           >
             {submissionStatus.message}
+            {submissionStatus.fallbackHref && (
+              <>
+                {" "}
+                <a href={submissionStatus.fallbackHref}>
+                  Email me directly →
+                </a>
+              </>
+            )}
           </p>
         )}
       </form>
