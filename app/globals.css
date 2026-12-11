@@ -18,7 +18,7 @@
   --accent-glow: rgba(94, 168, 255, 0.35);
   --text: #e6edf7;
   --muted: #8b98b8;
-  --watermark: rgba(94, 168, 255, 0.07);
+  --watermark: rgba(94, 168, 255, 0.15);
 
   /* translucent "glass" surfaces */
   --nav-bg: rgba(10, 17, 40, 0.55);
@@ -47,7 +47,7 @@
   --accent-glow: rgba(37, 99, 235, 0.3);
   --text: #0e1c38;
   --muted: #4f5e78;
-  --watermark: rgba(37, 99, 235, 0.09);
+  --watermark: rgba(37, 99, 235, 0.17);
 
   --nav-bg: rgba(206, 222, 243, 0.72);
   --nav-bg-scrolled: rgba(255, 255, 255, 0.9);
