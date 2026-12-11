@@ -13,6 +13,7 @@ const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       { name: "Python", icon: `${DEVICON}/python/python-original.svg` },
       { name: "Java", icon: `${DEVICON}/java/java-original.svg` },
+      { name: "Go", icon: `${DEVICON}/go/go-original.svg` },
       { name: "C", icon: `${DEVICON}/c/c-original.svg` },
       { name: "JavaScript", icon: `${DEVICON}/javascript/javascript-original.svg` },
       { name: "TypeScript", icon: `${DEVICON}/typescript/typescript-original.svg` },
@@ -48,6 +49,7 @@ const SKILL_GROUPS: SkillGroup[] = [
       { name: "Git", icon: `${DEVICON}/git/git-original.svg` },
       { name: "GitHub", icon: `${DEVICON}/github/github-original.svg` },
       { name: "Docker", icon: `${DEVICON}/docker/docker-original.svg` },
+      { name: "Kubernetes", icon: `${DEVICON}/kubernetes/kubernetes-plain.svg` },
       { name: "Vercel", icon: `${DEVICON}/vercel/vercel-original.svg` },
       { name: "Postman", icon: `${DEVICON}/postman/postman-original.svg` },
       { name: "AWS", icon: `${DEVICON}/amazonwebservices/amazonwebservices-original.svg` },
