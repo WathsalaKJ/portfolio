@@ -11,22 +11,29 @@ type Certificate = {
 
 const CERTIFICATES: Certificate[] = [
   {
+    title: "AWS Certified Cloud Practitioner",
+    issuer: "Amazon Web Services",
+    status: "Earned",
+    image: "/certificate-aws-cloud-practitioner.png",
+  },
+  {
     title: "Python for Beginners",
     issuer: "University of Moratuwa (OpenUoM)",
     status: "Earned",
     image: "/certificate-python-beginners.png",
   },
   {
+    title: "SQL Intermediate",
+    issuer: "Sololearn",
+    status: "Earned",
+    image: "/certificate-sql-intermediate.png",
+    issued: "Apr 2025",
+  },
+  {
     title: "Web Design for Beginners",
     issuer: "University of Moratuwa (OpenUoM)",
     status: "Earned",
     image: "/certificate-web-design.png",
-  },
-  {
-    title: "AWS Certified Cloud Practitioner",
-    issuer: "Amazon Web Services",
-    status: "Earned",
-    image: "/certificate-aws-cloud-practitioner.png",
   },
   {
     title: "Introduction to SQL",
@@ -36,13 +43,7 @@ const CERTIFICATES: Certificate[] = [
     issued: "Mar 2025",
     credentialId: "CC-SS2IFE6T",
   },
-  {
-    title: "SQL Intermediate",
-    issuer: "Sololearn",
-    status: "Earned",
-    image: "/certificate-sql-intermediate.png",
-    issued: "Apr 2025",
-  },
+  
 ];
 
 export default function Certificates() {
