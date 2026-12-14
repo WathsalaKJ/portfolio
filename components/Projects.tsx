@@ -10,6 +10,23 @@ type Project = {
 
 const PROJECTS: Project[] = [
   {
+    title: "H&A Clothing - E-Commerce and Admin Platform",
+    description:
+      "A full-stack e-commerce platform for a real Sri Lankan women's fashion business, covering product administration, size and colour variants, photo uploads and discount-code promotions.",
+    emoji: "👗",
+    thumbClass: "thumb-i",
+    technologies: [
+      "React",
+      "Vite",
+      "Node.js",
+      "Express",
+      "PostgreSQL",
+      "Knex",
+      "Stripe",
+    ],
+    link: "https://github.com/WathsalaKJ",
+  },
+  {
     title: "Digital Employee Performance Management System (EPMS)",
     description:
       "A role-based performance management system for a logistics company across 25 countries — KPI evaluation, potential-assessment workflows, and a live bell-curve analytics engine scoped by a six-tier org hierarchy.",

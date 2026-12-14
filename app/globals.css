@@ -1198,6 +1198,9 @@ section {
 .thumb-h {
   background: #fae7e4 url("/invite-homepage.png") center 35% / cover no-repeat;
 }
+.thumb-i {
+  background: linear-gradient(135deg, #5b1834, #b76a77);
+}
 
 .thumb-g::before,
 .thumb-h::before,
@@ -1334,6 +1337,7 @@ section {
   .projects__card--6 { order: 6; }
   .projects__card--7 { order: 7; }
   .projects__card--8 { order: 8; }
+  .projects__card--9 { order: 9; }
 
   .projects__thumb {
     height: clamp(185px, 52vw, 260px);
