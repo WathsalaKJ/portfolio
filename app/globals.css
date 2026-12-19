@@ -1199,7 +1199,83 @@ section {
   background: #fae7e4 url("/invite-homepage.png") center 35% / cover no-repeat;
 }
 .thumb-i {
-  background: linear-gradient(135deg, #5b1834, #b76a77);
+  background: #f7f4ef;
+}
+
+.thumb-i .projects__thumb-icon,
+.thumb-i .projects__thumb-glow {
+  display: none;
+}
+
+.projects__thumb--carousel {
+  display: block;
+  background: #f7f4ef;
+}
+
+.projects__carousel-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 36%;
+  transition: opacity 0.2s ease;
+}
+
+.projects__carousel-arrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(5, 12, 27, 0.58);
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.projects__carousel-arrow--previous {
+  left: 0.75rem;
+}
+
+.projects__carousel-arrow--next {
+  right: 0.75rem;
+}
+
+.projects__carousel-dots {
+  position: absolute;
+  z-index: 4;
+  bottom: 0.65rem;
+  left: 50%;
+  display: flex;
+  gap: 0.24rem;
+  padding: 0.25rem 0.38rem;
+  border-radius: 999px;
+  background: rgba(5, 12, 27, 0.62);
+  transform: translateX(-50%);
+  backdrop-filter: blur(8px);
+}
+
+.projects__carousel-dots button {
+  width: 0.28rem;
+  height: 0.28rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.58);
+  cursor: pointer;
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.projects__carousel-dots button.is-active {
+  width: 0.68rem;
+  border-radius: 999px;
+  background: #fff;
 }
 
 .thumb-g::before,
@@ -1207,7 +1283,8 @@ section {
 .thumb-a::before,
 .thumb-d::before,
 .thumb-e::before,
-.thumb-f::before {
+.thumb-f::before,
+.thumb-i::before {
   background-image: none;
 }
 
