@@ -120,6 +120,13 @@ const PROJECTS: Project[] = [
       "An IoT and embedded-systems project pairing NodeMCU/Arduino hardware with a real-time Firebase cloud app for environmental monitoring and artifact security.",
     emoji: "🛡️",
     thumbClass: "thumb-d",
+    images: [
+      "/pureguard-login.png",
+      "/pureguard-01.png",
+      "/pureguard-02.png",
+      "/pureguard-03.png",
+      "/pureguard-04.png",
+    ],
     technologies: ["IoT", "NodeMCU", "Firebase"],
     link: "https://pureguard-9c71a.web.app/",
   },

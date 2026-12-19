@@ -1179,7 +1179,7 @@ section {
 .thumb-b { background: linear-gradient(135deg, #132a4d, #3585b0); }
 .thumb-c { background: linear-gradient(135deg, #10264b, #31568e); }
 .thumb-d {
-  background: #24356b url("/pureguard-login.png") center / cover no-repeat;
+  background: #24356b;
 }
 .thumb-e {
   background: #45649a url("/soulbalance-home.png") center / cover no-repeat;
